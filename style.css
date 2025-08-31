@@ -56,7 +56,7 @@ body {
 .front {
   background: #fff;
 }
-.front img {
+.front img, .front video {
   width: 100%;
   height: 85%;
   object-fit: cover;
@@ -83,11 +83,12 @@ body {
 
 /* Buttons */
 .btn {
-  padding: 0.4rem 0.8rem;
+  padding: 0.6rem 1rem;
   border: none;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
 }
 .btn.pink {
   background: #ff80ab;
@@ -104,7 +105,112 @@ body {
   background: #1976d2;
 }
 
+/* Category navigation */
+.category-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  margin: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  flex-wrap: wrap;
+}
+
+.category-nav .btn {
+  flex: 1;
+  min-width: 100px;
+  max-width: 150px;
+  text-align: center;
+}
+
+.category-nav .btn.active {
+  background: #f50057;
+  transform: scale(1.1);
+}
+
 /* Add new card section */
 .add-card-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
   margin: 2rem;
+}
+
+.add-card-box select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .category-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    position: relative;
+  }
+
+  .category-nav .btn {
+    min-width: unset;
+    max-width: none;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    padding: 1rem;
+  }
+
+  .card .flip {
+    height: 280px;
+  }
+
+  .btn {
+    padding: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .add-card-box {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .add-card-box select {
+    width: 100%;
+    padding: 0.8rem;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .category-nav {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .category-nav .btn {
+    min-width: 120px;
+    max-width: 140px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .category-nav {
+    flex-wrap: nowrap;
+  }
+
+  .category-nav .btn {
+    min-width: 120px;
+    max-width: 160px;
+  }
 }

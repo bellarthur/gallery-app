@@ -13,13 +13,28 @@
   </header>
 
   <main>
-    <section id="gallery" class="grid" aria-label="Cute baby gallery"></section>
+    <!-- Category selector -->
+    <nav class="category-nav">
+      <button class="btn pink" data-category="babies">Babies</button>
+      <button class="btn pink" data-category="adults">Adults</button>
+      <button class="btn pink" data-category="videos">Videos</button>
+      <button class="btn pink" data-category="memories">Memories</button>
+    </nav>
 
-    <!-- Add new card box -->
+    <!-- Gallery for selected category -->
+    <section id="gallery" class="grid" aria-label="Gallery"></section>
+
+    <!-- Add new card box with category selection -->
     <div class="add-card-box">
+      <select id="categorySelect">
+        <option value="babies">Babies</option>
+        <option value="adults">Adults</option>
+        <option value="videos">Videos</option>
+        <option value="memories">Memories</option>
+      </select>
       <label class="btn pink">
         ➕ Upload Photo
-        <input type="file" accept="image/*" id="addNewCard" hidden>
+        <input type="file" accept="image/*,video/*" id="addNewCard" hidden>
       </label>
     </div>
   </main>
